@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="Busto do mascote Node fumegando em sobrecarga para erro 500 do servidor">
+  <circle cx="90" cy="90" r="84" fill="#171619" stroke="#f80000" stroke-width="2.2" stroke-opacity="0.75"/>
+
+  <!-- Steam puffs rising above head (500 server overload) -->
+  <path d="M62 24C57 20 59 12 67 13C71 7 82 9 82 17C87 19 85 26 78 26Z" fill="#d2d1d6" fill-opacity="0.88"/>
+  <path d="M104 22C100 18 103 11 110 12C115 7 125 10 124 17C128 19 125 26 119 25Z" fill="#ff9c9c" fill-opacity="0.9"/>
+
+  <!-- Lavender oversized t-shirt -->
+  <path d="M26 176C29 141 51 129 90 129C129 129 151 141 154 176Z" fill="#b5a4fc"/>
+  <path d="M44 146C46 155 47 166 47 175" stroke="#1e1d1d" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M136 146C134 155 133 166 133 175" stroke="#1e1d1d" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Neck & Head -->
+  <path d="M77 115V136C83 142 97 142 103 136V115Z" fill="#5e14e5"/>
+  <ellipse cx="47" cy="88" rx="10.5" ry="13.5" fill="#5e14e5"/>
+  <path d="M44 81C40 84 40 92 45 94" stroke="#14072b" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="44.5" cy="104" r="4.8" stroke="#141414" stroke-width="2.8"/>
+
+  <ellipse cx="133" cy="88" rx="10.5" ry="13.5" fill="#5e14e5"/>
+  <path d="M136 81C140 84 140 92 135 94" stroke="#14072b" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="135.5" cy="104" r="4.8" stroke="#141414" stroke-width="2.8"/>
+
+  <ellipse cx="90" cy="85" rx="39" ry="40" fill="#5e14e5"/>
+
+  <!-- Cyan hair -->
+  <path d="M51 79C49 54 60 34 90 34C120 34 131 54 129 79C126 79 124 74 122 67C119 58 112 52 96 53C80 54 66 55 59 63C55 68 53 75 51 79Z" fill="#47e6ff"/>
+  <path d="M57 41C52 38 53 32 59 33C58 28 65 27 69 32Z" fill="#47e6ff"/>
+
+  <!-- Tense cyan eyebrows -->
+  <path d="M62 72C67 69 75 68 80 71" stroke="#47e6ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 71C105 68 113 69 118 72" stroke="#47e6ff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Overloaded spiral / X-shock eyes -->
+  <path d="M67 80L76 88M76 80L67 88" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M104 80L113 88M113 80L104 88" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Nose -->
+  <path d="M86 91C88 87 93 87 95 91" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Strained wavy open mouth (Sheet row 2 #1) -->
+  <path d="M76 105C80 99 100 99 104 105C100 109 80 109 76 105Z" fill="#1e1d1d" stroke="#111111" stroke-width="2"/>
+  <path d="M81 102H99" stroke="#f4f4f4" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Lightning bolt overload accent -->
+  <path d="M153 31L146 42H152L148 52L159 39H152L153 31Z" fill="#f80000"/>
+</svg>

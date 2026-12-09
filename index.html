@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>De quem é a culpa? — Plantão do Suporte</title>
+    <meta
+      name="description"
+      content="Simulador interativo do Plantão do Suporte do Mentor de Carreiras para diagnosticar chamados com códigos HTTP 2xx, 4xx e 5xx."
+    />
+    <meta property="og:title" content="De quem é a culpa? — Plantão do Suporte" />
+    <meta
+      property="og:description"
+      content="Simulador interativo do Plantão do Suporte do Mentor de Carreiras para diagnosticar chamados com códigos HTTP."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Cascadia+Code:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-start.svg" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <script type="module" src="./plantao.js"></script>
+  </head>
+  <body>
+    <div class="pagina-plantao">
+      <header class="cabecalho-plantao">
+        <div class="cabecalho-conteudo">
+          <div class="marca-cabecalho">
+            <span class="selo-start" aria-hidden="true">START</span>
+            <span class="titulo-servico">Plantão do Suporte · Mentor de Carreiras</span>
+          </div>
+          <div class="controles-cabecalho">
+            <span class="indicador-rodada" id="indicador-rodada-topo" aria-live="polite">
+              Abertura do plantão
+            </span>
+            <button
+              type="button"
+              id="botao-som"
+              class="botao-som"
+              aria-pressed="true"
+            >
+              Som: ligado
+            </button>
+            <button
+              type="button"
+              id="botao-tema"
+              class="botao-icone-tema"
+              aria-label="Alternar para modo claro"
+              aria-pressed="false"
+              title="Alternar modo claro e escuro"
+            >
+              <svg
+                class="icone-tema icone-sol"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg
+                class="icone-tema icone-lua"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="area-principal">
+        <!-- Tela 1: Abertura do simulador -->
+        <section
+          id="tela-abertura"
+          class="tela ativa"
+          aria-labelledby="titulo-abertura"
+        >
+          <div class="bloco-abertura">
+            <div class="barra-chanfrada-hud" aria-hidden="true">
+              <span class="aba-neon-hud">SIMULADOR HTTP</span>
+              <span class="estrela-hud">✦</span>
+            </div>
+
+            <div class="abertura-topo-node">
+              <div class="abertura-intro-texto">
+                <p class="linha-apoio">Ensino Médio · Atividade prática de diagnóstico HTTP</p>
+                <div class="caixa-selecao-titulo">
+                  <span class="alca-selecao alca-tl" aria-hidden="true"></span>
+                  <span class="alca-selecao alca-tr" aria-hidden="true"></span>
+                  <span class="alca-selecao alca-bl" aria-hidden="true"></span>
+                  <span class="alca-selecao alca-br" aria-hidden="true"></span>
+                  <h1 id="titulo-abertura" class="titulo-principal">
+                    De quem é a culpa? — Plantão do Suporte
+                  </h1>
+                </div>
+                <p class="descricao-desafio">
+                  Você é o dev de plantão do <strong>Mentor de Carreiras</strong>, um app de IA.
+                  A cada chamado, use o <strong>Culpômetro</strong> em duas etapas rápidas para
+                  descobrir se o erro está em quem pede, no servidor ou se deu tudo certo.
+                </p>
+              </div>
+
+              <aside class="guia-node-abertura" aria-label="Boas-vindas do mascote Node">
+                <img
+                  src="./assets/node-abertura.svg"
+                  alt="Busto do mascote Node piscando um olho para abrir o plantão"
+                  width="112"
+                  height="112"
+                  class="avatar-node"
+                />
+                <div class="fala-node-abertura">
+                  <span class="etiqueta-node">Node · Guia do plantão</span>
+                  <p class="texto-node-guia">
+                    Dica de ouro: olhe sempre o primeiro dígito do código HTTP! Sem cronômetro punitivo, mas quem responde rápido ganha bônus.
+                  </p>
+                </div>
+              </aside>
+            </div>
+
+            <div class="grade-orientacao">
+              <div class="painel-orientacao">
+                <h2 class="subtitulo-bloco">Guia rápido dos códigos HTTP</h2>
+                <ul class="lista-orientacao">
+                  <li><strong>2xx (200 OK):</strong> deu certo na comunicação.</li>
+                  <li>
+                    <strong>4xx (401 Unauthorized, 404 Not Found):</strong> erro do cliente, ou seja, de quem pede.
+                  </li>
+                  <li>
+                    <strong>5xx (500 Internal Server Error):</strong> erro do servidor ao processar.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="painel-orientacao">
+                <h2 class="subtitulo-bloco">Dinâmica deste plantão</h2>
+                <ul class="lista-orientacao">
+                  <li><strong>10 chamados sorteados</strong> e <strong>3 vidas</strong> na rodada.</li>
+                  <li>
+                    <strong>Passo 1:</strong> defina o veredito (Cliente, Servidor ou Deu certo).
+                    <strong>Passo 2:</strong> acerte o código (200, 401, 404 ou 500).
+                  </li>
+                  <li>
+                    <strong>Chamado 10:</strong> chefe final em estilo terminal, mais resumo final em PDF.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rodape-acao">
+              <button
+                type="button"
+                id="botao-iniciar-rodada"
+                class="botao-primario"
+              >
+                Iniciar plantão
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tela 2: Atendimento do chamado (2 passos + terminal chefe final) -->
+        <section
+          id="tela-chamado"
+          class="tela"
+          aria-labelledby="titulo-chamado"
+          hidden
+        >
+          <div class="barra-progresso-rodada" aria-label="Painel de status do plantão">
+            <div class="hud-metricas">
+              <span id="contador-chamado" class="contador-hud">Chamado 1 de 10</span>
+              <span class="separador-hud" aria-hidden="true">·</span>
+              <span id="hud-vidas" class="hud-vidas">Vidas: ♥♥♥ (3/3)</span>
+              <span class="separador-hud" aria-hidden="true">·</span>
+              <span id="hud-combo" class="hud-combo">Combo: 1x</span>
+              <span class="separador-hud" aria-hidden="true">·</span>
+              <span id="hud-pontuacao" class="hud-pontuacao">0 pts</span>
+              <span class="separador-hud" aria-hidden="true">·</span>
+              <span id="hud-agilidade" class="hud-agilidade">Agilidade: 0s (+50 pts)</span>
+            </div>
+            <div
+              class="trilha-progresso"
+              role="progressbar"
+              aria-valuemin="1"
+              aria-valuemax="10"
+              aria-valuenow="1"
+              id="barra-progresso-visual"
+            >
+              <div class="preenchimento-progresso" id="preenchimento-progresso"></div>
+            </div>
+          </div>
+
+          <div class="grade-chamado">
+            <!-- Coluna do chamado, mascote reativo e Culpômetro -->
+            <article class="cartao-chamado" aria-label="Detalhes do chamado">
+              <div class="metadados-chamado">
+                <span id="chamado-tipo-etiqueta" class="etiqueta-tipo">Triagem em 2 passos</span>
+                <span class="separador-hud" aria-hidden="true">·</span>
+                <span id="chamado-origem">Atendimento · Mentor de Carreiras</span>
+              </div>
+
+              <h1 id="titulo-chamado" class="titulo-chamado">
+                Chamado #1 recebido
+              </h1>
+
+              <p id="chamado-relato" class="relato-chamado"></p>
+
+              <!-- Saída de terminal exibida no chefe final (Chamado 10) -->
+              <div id="bloco-terminal-chamado" class="bloco-terminal" hidden>
+                <div class="topo-terminal">
+                  <span class="titulo-terminal">Terminal HTTP · Resposta capturada</span>
+                </div>
+                <pre class="conteudo-terminal"><code id="chamado-linha-terminal"></code></pre>
+              </div>
+
+              <!-- Painel integrado: Node reativo + Culpômetro -->
+              <div id="painel-sensor-node" class="painel-sensor-node" hidden>
+                <div class="node-estado-chamado">
+                  <img
+                    id="mascote-chamado-img"
+                    src="./assets/node-abertura.svg"
+                    alt="Busto do mascote Node analisando o chamado"
+                    width="76"
+                    height="76"
+                    class="avatar-node avatar-node-chamado"
+                  />
+                  <p id="mascote-chamado-legenda" class="legenda-node-chamado">
+                    Node · Analisando o relato: de quem é a responsabilidade?
+                  </p>
+                </div>
+
+                <div class="culpometro-caixa" aria-label="Culpômetro de responsabilidade">
+                  <div class="culpometro-cabecalho">
+                    <span class="culpometro-titulo">Culpômetro</span>
+                    <span id="culpometro-status" class="culpometro-status" aria-live="polite">
+                      Aguardando veredito
+                    </span>
+                  </div>
+                  <div class="culpometro-trilha">
+                    <span class="culpometro-zona zona-cliente" aria-hidden="true"></span>
+                    <span class="culpometro-zona zona-certo" aria-hidden="true"></span>
+                    <span class="culpometro-zona zona-servidor" aria-hidden="true"></span>
+                    <span id="culpometro-ponteiro" class="culpometro-ponteiro neutro" aria-hidden="true"></span>
+                  </div>
+                  <div class="culpometro-escalas" aria-hidden="true">
+                    <span>Cliente (4xx)</span>
+                    <span>2xx</span>
+                    <span>Servidor (5xx)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Coluna de ação: Passo 1, Passo 2 e Feedback -->
+            <div class="painel-diagnostico">
+              <!-- Passo 1: Escolher o veredito -->
+              <div id="bloco-passo-1" class="bloco-etapa">
+                <h2 class="titulo-diagnostico">
+                  Passo 1 · De quem é a culpa?
+                </h2>
+                <div class="lista-opcoes-veredito" role="group" aria-label="Escolha o veredito">
+                  <button type="button" class="botao-opcao-diagnostico" data-veredito="cliente">
+                    <span class="letra-opcao">1</span>
+                    <span class="texto-opcao">
+                      <strong>Cliente (nós)</strong>
+                      <small class="subtexto-opcao">Erro em quem pediu, no endereço ou no acesso</small>
+                    </span>
+                  </button>
+                  <button type="button" class="botao-opcao-diagnostico" data-veredito="servidor">
+                    <span class="letra-opcao">2</span>
+                    <span class="texto-opcao">
+                      <strong>Servidor (eles)</strong>
+                      <small class="subtexto-opcao">Falha interna no processamento do sistema</small>
+                    </span>
+                  </button>
+                  <button type="button" class="botao-opcao-diagnostico" data-veredito="certo">
+                    <span class="letra-opcao">3</span>
+                    <span class="texto-opcao">
+                      <strong>Deu tudo certo</strong>
+                      <small class="subtexto-opcao">Pedido atendido e conteúdo entregue sem falha</small>
+                    </span>
+                  </button>
+                </div>
+                <p id="aviso-passo-1" class="aviso-passo-1" aria-live="polite" hidden></p>
+              </div>
+
+              <!-- Passo 2: Escolher o código HTTP -->
+              <div id="bloco-passo-2" class="bloco-etapa bloco-passo-2" hidden>
+                <h2 id="titulo-passo-2" class="titulo-diagnostico">
+                  Passo 2 · Qual código HTTP representa esse chamado?
+                </h2>
+                <div class="grade-codigos-http" role="group" aria-label="Escolha o código HTTP">
+                  <button type="button" class="botao-opcao-diagnostico botao-codigo-http" data-codigo="200">
+                    <span class="letra-opcao">200</span>
+                    <span class="texto-opcao">OK</span>
+                  </button>
+                  <button type="button" class="botao-opcao-diagnostico botao-codigo-http" data-codigo="401">
+                    <span class="letra-opcao">401</span>
+                    <span class="texto-opcao">Unauthorized</span>
+                  </button>
+                  <button type="button" class="botao-opcao-diagnostico botao-codigo-http" data-codigo="404">
+                    <span class="letra-opcao">404</span>
+                    <span class="texto-opcao">Not Found</span>
+                  </button>
+                  <button type="button" class="botao-opcao-diagnostico botao-codigo-http" data-codigo="500">
+                    <span class="letra-opcao">500</span>
+                    <span class="texto-opcao">Internal Server Error</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Feedback curto após o Passo 2 -->
+              <div
+                id="retorno-diagnostico"
+                class="retorno-diagnostico"
+                aria-live="polite"
+                hidden
+              >
+                <div class="retorno-topo-status">
+                  <p id="estado-diagnostico" class="estado-diagnostico"></p>
+                  <span id="detalhe-pontos-retorno" class="detalhe-pontos-retorno"></span>
+                </div>
+                <p id="explicacao-diagnostico" class="explicacao-diagnostico"></p>
+                <p id="regra-ouro-texto" class="regra-ouro-texto"></p>
+                <button
+                  type="button"
+                  id="botao-proximo-chamado"
+                  class="botao-primario"
+                >
+                  Próximo chamado
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tela 3: Resultado final, troféu, código copiável e revisão dos erros -->
+        <section
+          id="tela-resultado"
+          class="tela"
+          aria-labelledby="titulo-resultado"
+          hidden
+        >
+          <div class="bloco-resultado">
+            <div class="barra-chanfrada-hud" aria-hidden="true">
+              <span class="aba-neon-hud">RELATÓRIO DO PLANTÃO</span>
+              <span class="estrela-hud">✦</span>
+            </div>
+
+            <p class="linha-apoio" id="subtitulo-resultado">
+              Fim do plantão · Mentor de Carreiras
+            </p>
+            <h1 id="titulo-resultado" class="titulo-principal">
+              Resultado do atendimento
+            </h1>
+
+            <div class="resumo-acertos">
+              <div class="resultado-cabecalho-node">
+                <img
+                  id="mascote-resultado-img"
+                  src="./assets/node-resultado.svg"
+                  alt="Busto do mascote Node avaliando o resultado do plantão"
+                  width="96"
+                  height="96"
+                  class="avatar-node avatar-node-resultado"
+                />
+                <div class="resultado-metricas">
+                  <span id="mascote-resultado-legenda" class="etiqueta-node">
+                    Node · Balanço do plantão
+                  </span>
+                  <p id="trofeu-patente" class="trofeu-patente">Troféu: Dev Pleno</p>
+                  <p id="resumo-acertos-final" class="numero-acertos">0 de 10 acertos</p>
+                  <p id="resumo-pontos-final" class="detalhe-pontos-final">Pontuação total: 0 pts</p>
+                  <p id="resumo-combo-final" class="detalhe-sequencia">
+                    Maior combo: 1x · Vidas restantes: 3/3
+                  </p>
+                  <p id="mensagem-final" class="mensagem-final"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lista-revisao-container">
+              <h2 class="subtitulo-bloco">Revisão dos chamados com erro</h2>
+              <ul id="lista-revisao-chamados" class="lista-revisao"></ul>
+            </div>
+
+            <div class="rodape-acao acoes-resultado">
+              <button
+                type="button"
+                id="botao-baixar-pdf"
+                class="botao-secundario"
+              >
+                Baixar resultado em PDF
+              </button>
+              <button
+                type="button"
+                id="botao-refazer-errados"
+                class="botao-secundario"
+                hidden
+              >
+                Refazer chamados errados
+              </button>
+              <button
+                type="button"
+                id="botao-reiniciar-rodada"
+                class="botao-primario"
+              >
+                Iniciar novo plantão (10 chamados)
+              </button>
+              <button
+                type="button"
+                id="botao-pagina-inicial"
+                class="botao-secundario"
+              >
+                Página inicial
+              </button>
+            </div>
+            <p id="aviso-pdf" class="aviso-pdf" aria-live="polite"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
